@@ -1,0 +1,12 @@
+import {db} from 'hatchable';
+export const access='user';export const methods=['GET','POST'];
+const validId=x=>/^[1-9]\d{0,18}$/.test(String(x||''));
+export default async function(req,res){
+ res.setHeader('Cache-Control','no-store');const email=String(req.user.email||'').toLowerCase();if(!email)return res.status(403).json({error:'Email required'});
+ if(req.method==='GET'){const [p,r]=await Promise.all([db.query('SELECT id,title FROM studio_projects WHERE client_email=$1 AND active=true ORDER BY updated_at DESC LIMIT 100',[email]),db.query('SELECT d.id,d.project_id,d.kind,d.title,d.body,d.state,d.author,d.response,d.created_at,d.updated_at FROM studio_delivery d JOIN studio_projects p ON p.id=d.project_id WHERE p.client_email=$1 AND p.active=true AND d.client_visible=true ORDER BY d.updated_at DESC LIMIT 500',[email])]);return res.json({projects:p.rows,records:r.rows});}
+ const b=req.body||{};if(!validId(b.project_id))return res.status(400).json({error:'Invalid project'});
+ let r;
+ if(b.action==='respond'){if(!validId(b.id)||!['Accepted','Changes requested'].includes(b.state)||typeof b.response!=='string'||b.response.length>3000||(b.state==='Changes requested'&&!b.response.trim()))return res.status(400).json({error:'Invalid proposal response'});r=await db.query("UPDATE studio_delivery d SET state=$4,response=$5,updated_at=now() FROM studio_projects p WHERE d.id=$1 AND d.project_id=$2 AND p.id=d.project_id AND p.client_email=$3 AND p.active=true AND d.client_visible=true AND d.kind='Proposal' AND d.state='Shared' RETURNING d.id",[String(b.id),String(b.project_id),email,b.state,b.response]);}
+ else{if(!['Support','Message'].includes(b.kind)||typeof b.title!=='string'||!b.title.trim()||b.title.length>160||typeof b.body!=='string'||!b.body.trim()||b.body.length>3000)return res.status(400).json({error:'Enter a title and message'});r=await db.query("INSERT INTO studio_delivery (project_id,kind,title,body,state,client_visible,author) SELECT id,$2,$3,$4,$5,true,'Client' FROM studio_projects WHERE id=$1 AND client_email=$6 AND active=true AND (SELECT count(*) FROM studio_delivery d JOIN studio_projects p ON p.id=d.project_id WHERE p.client_email=$6 AND d.author='Client' AND d.created_at>now()-interval '1 hour')<30 RETURNING id",[String(b.project_id),b.kind,b.title.trim(),b.body.trim(),b.kind==='Support'?'Open':'Sent',email]);}
+ return r.rows.length?res.json({ok:true,id:r.rows[0].id}):res.status(404).json({error:'Record unavailable or request limit reached'});
+}
