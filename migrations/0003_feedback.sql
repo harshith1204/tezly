@@ -1,0 +1,1 @@
+CREATE TABLE studio_feedback (id BIGSERIAL PRIMARY KEY, project_id BIGINT NOT NULL REFERENCES studio_projects(id), author_email TEXT NOT NULL, kind TEXT NOT NULL, message TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());

@@ -1,0 +1,1 @@
+ALTER TABLE studio_enquiries ADD COLUMN stage TEXT NOT NULL DEFAULT 'New';

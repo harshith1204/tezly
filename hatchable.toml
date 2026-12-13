@@ -25,3 +25,8 @@ type = "text"
 label = "Approved retention and deletion notice"
 help = "Explain how long enquiries are retained and how visitors can request deletion."
 maxlength = 1500
+
+[auth]
+enabled = true
+providers = ["email"]
+signup = "invite"
