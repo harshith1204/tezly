@@ -1,0 +1,23 @@
+/* Shared public footer, isolated from the header and authenticated workspaces. */
+footer.tezly-footer{background:#faf8f5!important;color:#24232e;border-top:1px solid #24232e!important;padding:0!important}
+.tezly-footer .tf-inner{padding-top:44px;padding-bottom:19px}
+.tf-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:center;padding:0 0 33px;border-bottom:1px solid #d9d1cb}
+.tf-brand{min-width:0}.tf-brand .brand{display:inline-flex;align-items:center;gap:9px;width:auto;max-width:100%;margin-bottom:10px}
+.tf-brand .brand img:first-child{width:39px;height:39px;object-fit:contain}
+.tf-brand .brand img:last-child{width:90px;height:42px;object-fit:contain}
+.tf-brand>p,.tf-connect>p{font-size:13px;line-height:1.5;color:#655e6a;margin:0}
+.tf-tagline{text-align:center}.tf-tagline p{font-size:clamp(26px,3.15vw,46px);font-weight:700;line-height:.97;letter-spacing:-.065em;margin:0;color:#24232e}.tf-tagline span{color:#ff6b5f}
+.tf-connect{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.tf-contact{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;background:#24232e;color:#faf8f5!important;border-radius:40px;padding:11px 16px 11px 19px;font-size:13px;font-weight:650;line-height:1.4;white-space:nowrap}
+.tf-contact span{font-size:18px;line-height:1}.tf-contact:hover{background:#6333bf}
+.tf-navs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:28px 0 31px}
+.tf-navs nav{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}
+.tf-navs nav:nth-child(2){justify-self:center;width:max-content;max-width:100%}
+.tf-navs nav:last-child{justify-self:end;width:max-content;max-width:100%;align-items:flex-end;text-align:right}
+.tf-navs h2{font:700 10px/1.5 monospace;letter-spacing:.09em;text-transform:uppercase;margin:0 0 5px;color:#655e6a}
+.tf-navs a{font-weight:600;font-size:14px;line-height:1.45;color:#24232e;text-decoration:none;overflow-wrap:anywhere}.tf-navs a:hover,.tf-navs a[aria-current=page]{color:#6333bf;text-decoration:underline;text-underline-offset:3px}
+.tf-base{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;border-top:1px solid #d9d1cb;padding-top:17px;font-size:11px;color:#655e6a;line-height:1.4}.tf-base>span:last-child{text-align:right}
+.tf-signature{display:flex;gap:5px;align-items:center;justify-content:center}.tf-signature i{display:block;width:7px;height:7px;border-radius:50%;background:#ff6b5f}.tf-signature i:nth-child(2){background:#ffb347}.tf-signature i:nth-child(3){background:#a78bfa}
+.tezly-footer a:focus-visible{outline:2px solid #6333bf;outline-offset:4px}
+@media(max-width:790px){.tezly-footer .tf-inner{padding-top:31px;padding-bottom:17px}.tf-top{grid-template-columns:1fr 1fr;gap:22px 14px;padding-bottom:24px;align-items:end}.tf-brand{grid-column:1;grid-row:1}.tf-tagline{grid-column:1/-1;grid-row:2;text-align:left}.tf-tagline p{font-size:36px;line-height:.95}.tf-connect{grid-column:2;grid-row:1}.tf-connect>p{font-size:11px}.tf-brand>p{font-size:11px}.tf-brand .brand{gap:6px;margin-bottom:5px}.tf-brand .brand img:first-child{width:34px;height:34px}.tf-brand .brand img:last-child{width:80px!important;height:35px!important}.tf-contact{gap:9px;padding:10px 12px;font-size:12px}.tf-navs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-block:22px}.tf-navs nav:nth-child(2),.tf-navs nav:last-child{width:auto;justify-self:stretch;align-items:flex-start;text-align:left}.tf-navs nav{gap:8px}.tf-navs h2{font-size:9px}.tf-navs a{font-size:12px}.tf-base{font-size:10px;gap:7px;padding-top:14px}.tf-signature{gap:4px}.tf-signature i{width:6px;height:6px}}
+@media(max-width:350px){.tf-brand>p{font-size:10px}.tf-navs{gap:9px}.tf-navs a{font-size:11px}.tf-navs h2{font-size:9px}.tf-connect>p{font-size:10px}.tf-base{font-size:9px}}
