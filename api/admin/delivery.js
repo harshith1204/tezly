@@ -1,4 +1,4 @@
-import {db} from 'hatchable';
+import {db} from '../../lib/db.js';
 export const access='admin';export const methods=['GET','POST'];
 const kinds={'Document':['Draft','Shared','Final'],'Proposal':['Draft','Shared','Accepted','Changes requested','Withdrawn'],'Task':['To do','In progress','Done'],'Release':['Planned','Review','Released'],'Invoice':['Draft','Issued','Part paid','Paid','Cancelled'],'Support':['Open','In progress','Resolved'],'Message':['Sent']};
 const validId=x=>/^[1-9]\d{0,18}$/.test(String(x||''));

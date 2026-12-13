@@ -1,19 +1,18 @@
 # Tezly Studio
 
-[![Deploy to Hatchable](https://hatchable.com/deploy-button.svg)](https://hatchable.com/deploy?repo=https://github.com/harshith1204/tezly)
+Technology studio — software engineering, AI and automation, fintech engineering. Creative services website, client workspace, and project enquiry workflow.
 
-Independent technology studio — software engineering, AI and automation, fintech engineering. Creative services website and project enquiry workflow.
+## Run locally
 
-This folder is a complete Hatchable project. Everything the app needs is in these files: pages, API routes, database migrations, seed data, and the hatchable.toml manifest that declares the services and keys it uses.
+```bash
+npm install
+npm start
+```
 
-## Run your own copy
+Open http://localhost:3000
 
-1. Go to https://hatchable.com/deploy
-2. Bring this folder as a .zip, or point the importer at a Git repository that contains it
-3. Your copy gets its own database, its own URL, and connects to your own keys
+Sign in at [/login](http://localhost:3000/login) with an administrator email from `studio.config.json`. The default is `admin@tezly.local`. The one-time code appears on the sign-in page. From Operations, create an active project and invite the client email so they can open the workspace.
 
-## About Hatchable
+Live enquiries stay off until `enquiries_enabled`, `business_identity`, `privacy_email`, and `retention_notice` are filled in `studio.config.json`. Restart after changing that file.
 
-Hatchable is where AI-built apps go live. Connect the AI you already use and it can build, deploy, and run apps like this one for you.
-
-Built on Hatchable. https://hatchable.com
+This server is meant to run locally. Sign-in codes are shown in the browser because email delivery is not configured.

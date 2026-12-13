@@ -1,4 +1,4 @@
-import {db} from 'hatchable';
+import {db} from '../lib/db.js';
 export const access='user';export const methods=['GET','POST'];
 const validId=x=>/^[1-9]\d{0,18}$/.test(String(x||''));
 export default async function(req,res){

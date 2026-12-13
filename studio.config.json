@@ -1,0 +1,7 @@
+{
+  "enquiries_enabled": false,
+  "business_identity": "",
+  "privacy_email": "",
+  "retention_notice": "",
+  "admins": ["admin@tezly.local"]
+}

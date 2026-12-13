@@ -1,4 +1,4 @@
-import {db} from 'hatchable';
+import {db} from '../lib/db.js';
 export const access='user';
 export const methods=['GET','POST'];
 export default async function(req,res){

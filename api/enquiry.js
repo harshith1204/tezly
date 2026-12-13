@@ -1,4 +1,4 @@
-import { db, config } from 'hatchable';
+import { db, config } from '../lib/db.js';
 export const access = 'public';
 export const methods = ['GET','POST'];
 export default async function(req,res){
