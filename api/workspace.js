@@ -6,7 +6,7 @@ export default async function(req,res){
  const email=String(req.user.email||'').toLowerCase();
  if(!email)return res.status(403).json({error:'Email identity required'});
  if(req.method==='GET'){
- const [p,f]=await Promise.all([db.query('SELECT id,title,service,status,summary,milestones,preview_url,next_action,updated_at FROM studio_projects WHERE client_email=$1 AND active=true ORDER BY updated_at DESC LIMIT 100',[email]),db.query('SELECT f.id,f.project_id,f.kind,f.message,f.created_at FROM studio_feedback f JOIN studio_projects p ON p.id=f.project_id WHERE p.client_email=$1 AND p.active=true ORDER BY f.created_at DESC LIMIT 200',[email])]);
+ const [p,f]=await Promise.all([db.query('SELECT id,title,service,status,summary,milestones,preview_url,next_action,updated_at FROM studio_projects WHERE client_email=$1 AND active=true ORDER BY updated_at DESC LIMIT 100',[email]),db.query('SELECT f.id,f.project_id,f.kind,f.message,f.created_at FROM studio_feedback f JOIN studio_projects p ON p.id=f.project_id WHERE p.client_email=$1 AND f.author_email=$1 AND p.active=true ORDER BY f.created_at DESC LIMIT 200',[email])]);
  return res.json({projects:p.rows,feedback:f.rows,email});
  }
  const b=req.body||{},id=String(b.project_id||''),message=typeof b.message==='string'?b.message.trim():'';

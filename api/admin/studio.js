@@ -33,6 +33,6 @@ export default async function(req,res){
  const args=[email,title,service,status,summary,ms,url,next,b.active!==false];
  let r;
  if(b.action==='create')r=await db.query('INSERT INTO studio_projects (client_email,title,service,status,summary,milestones,preview_url,next_action,active) VALUES ($1,$2,$3,$4,$5,$6::jsonb,$7,$8,$9) RETURNING id',args);
- else{const id=String(b.id||'');if(!/^[1-9]\d{0,18}$/.test(id))return res.status(400).json({error:'Invalid project'});r=await db.query('UPDATE studio_projects SET client_email=$1,title=$2,service=$3,status=$4,summary=$5,milestones=$6::jsonb,preview_url=$7,next_action=$8,active=$9,updated_at=now() WHERE id=$10 RETURNING id',[...args,id]);}
- return r.rows.length?res.status(b.action==='create'?201:200).json({ok:true,id:r.rows[0].id}):res.status(404).json({error:'Project not found'});
+ else{const id=String(b.id||'');if(!/^[1-9]\d{0,18}$/.test(id))return res.status(400).json({error:'Invalid project'});r=await db.query('UPDATE studio_projects SET title=$2,service=$3,status=$4,summary=$5,milestones=$6::jsonb,preview_url=$7,next_action=$8,active=$9,updated_at=now() WHERE id=$10 AND client_email=$1 RETURNING id',[...args,id]);}
+ return r.rows.length?res.status(b.action==='create'?201:200).json({ok:true,id:r.rows[0].id}):res.status(404).json({error:'Project not found or client email cannot be changed; create a separate project for a new client'});
 }
