@@ -1,0 +1,26 @@
+(()=>{'use strict';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),short=matchMedia('(max-height:570px)');
+const root=document.querySelector('[data-scroll-story]'),stage=root?.querySelector('.tz-scroll-stage'),chapters=[...(root?.querySelectorAll('[data-chapter]')||[])],bars=[...(root?.querySelectorAll('.tz-story-progress i')||[])],pos=root?.querySelector('[data-story-position]');
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+let scheduled=0;
+function render(){scheduled=0;if(!root||!stage||!root.classList.contains('is-enhanced'))return;
+const top=parseFloat(getComputedStyle(root).getPropertyValue('--story-top'))||78;const span=Math.max(1,root.offsetHeight-stage.offsetHeight);const progress=clamp((top-root.getBoundingClientRect().top)/span);const scene=progress*3;
+const blend=(i)=>{const first=i===0?1:smooth((scene-i+.18)/.36);const last=i===2?1:1-smooth((scene-i-1+.18)/.36);return first*last};
+let dominant=0,highest=-1;
+chapters.forEach((el,i)=>{const opacity=blend(i),local=clamp(scene-i+.1,0,1.1);if(opacity>highest){highest=opacity;dominant=i}const entering=i>0?1-smooth((scene-i+.18)/.36):0,leaving=i<2?smooth((scene-i-1+.18)/.36):0;el.style.setProperty('--scene-opacity',opacity.toFixed(4));el.style.setProperty('--scene-visibility',opacity>.001?'visible':'hidden');el.style.setProperty('--copy-y',((entering-leaving)*32)+'px');el.style.setProperty('--art-x',((entering-leaving)*24)+'px');el.style.setProperty('--art-y',((.5-local)*16)+'px');el.style.setProperty('--art-scale',String(.96+.04*smooth(local)));el.style.setProperty('--mark-angle',((local-.5)*36)+'deg');el.style.setProperty('--mark-opacity',String(.4+.6*smooth(local)));});
+root.dataset.active=['build','think','flow'][dominant];root.dataset.progress=progress.toFixed(3);if(pos)pos.textContent='0'+(dominant+1)+' / 03';bars.forEach((b,i)=>b.style.setProperty('--fill',String(clamp(scene-i))));
+}
+function queue(){if(!scheduled)scheduled=requestAnimationFrame(render)}
+function configure(){if(!root)return;const header=document.querySelector('.topbar'),top=header?.getBoundingClientRect().height||78;root.style.setProperty('--story-top',top+'px');root.classList.toggle('is-enhanced',!reduced.matches&&!short.matches);if(root.classList.contains('is-enhanced')){chapters.forEach(el=>{const im=el.querySelector('img');if(im)im.loading='eager'});render()}else{root.dataset.active='all';chapters.forEach(el=>el.removeAttribute('style'))}}
+window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',configure,{passive:true});reduced.addEventListener?.('change',configure);short.addEventListener?.('change',configure);configure();
+const network=document.querySelector('[data-connected]'),path=network?.querySelector('#tz-connection'),packet=network?.querySelector('[data-network-packet]'),status=network?.querySelector('[data-network-status]'),control=network?.querySelector('[data-network-control]'),stations=[...(network?.querySelectorAll('[data-station]')||[])];if(!network||!path||!packet||!status||!control)return;
+const messages=['01 / A sample request enters the software workflow.','02 / Automation turns the request into a structured record.','03 / Financial engineering reconciles the sample records.','Sample workflow complete. Everything connects.'];const length=path.getTotalLength(),duration=7200;let time=0,previous=null,raf=0,visible=false,paused=false,finished=false,step=-1;
+function paint(f){const point=path.getPointAtLength(length*f);packet.setAttribute('cx',point.x);packet.setAttribute('cy',point.y);const s=f>=1?3:f<.30?0:f<.72?1:2;if(s!==step){step=s;network.dataset.stage=String(s);status.textContent=messages[s];stations.forEach((n,i)=>n.classList.toggle('is-active',s===3||i===s))}}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0;previous=null}
+function frame(now){raf=0;if(!visible||paused||document.hidden||reduced.matches||finished){previous=null;return}if(previous!==null)time+=Math.min(100,now-previous);previous=now;paint(Math.min(1,time/duration));if(time>=duration){finished=true;control.textContent='Replay motion';previous=null;return}raf=requestAnimationFrame(frame)}
+function start(){if(visible&&!paused&&!finished&&!reduced.matches&&!document.hidden&&!raf)raf=requestAnimationFrame(frame)}
+function mode(){stop();if(reduced.matches){control.hidden=true;paint(1)}else{control.hidden=false;paint(Math.min(1,time/duration));control.textContent=finished?'Replay motion':paused?'Resume motion':'Pause motion';start()}}
+control.addEventListener('click',()=>{if(finished){time=0;finished=false;paused=false;paint(0);control.textContent='Pause motion';start()}else{paused=!paused;control.textContent=paused?'Resume motion':'Pause motion';if(paused)stop();else start()}});
+if('IntersectionObserver'in window){new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start();else stop()},{threshold:.2}).observe(network.querySelector('.tz-network'))}else{visible=true}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});reduced.addEventListener?.('change',mode);mode();
+})();
