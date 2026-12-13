@@ -1,0 +1,1 @@
+CREATE TABLE studio_enquiries (id BIGSERIAL PRIMARY KEY, reference TEXT NOT NULL UNIQUE DEFAULT gen_random_uuid()::text, name TEXT NOT NULL, email TEXT NOT NULL, company TEXT NOT NULL DEFAULT '', service TEXT NOT NULL, budget TEXT NOT NULL DEFAULT '', timeline TEXT NOT NULL DEFAULT '', brief TEXT NOT NULL, consent BOOLEAN NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());

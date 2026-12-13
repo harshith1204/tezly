@@ -1,0 +1,1 @@
+fetch('/api/enquiry',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.enabled){document.getElementById('privacy-mode').textContent='Live enquiry collection is enabled.';document.getElementById('identity').textContent='Business: '+d.business+'. Privacy contact: '+d.privacyEmail+'.';document.getElementById('retention').textContent=d.retention}}).catch(()=>{});

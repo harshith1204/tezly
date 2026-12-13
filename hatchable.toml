@@ -1,0 +1,27 @@
+name = "Tezly Studio"
+
+[[config]]
+name = "enquiries_enabled"
+type = "boolean"
+label = "Enable live enquiries"
+help = "Enable only after reviewing the privacy notice and completing the business fields below."
+default = false
+
+[[config]]
+name = "business_identity"
+type = "string"
+label = "Legal business identity"
+help = "The registered business name and relevant identifying details."
+maxlength = 250
+
+[[config]]
+name = "privacy_email"
+type = "email"
+label = "Privacy contact email"
+
+[[config]]
+name = "retention_notice"
+type = "text"
+label = "Approved retention and deletion notice"
+help = "Explain how long enquiries are retained and how visitors can request deletion."
+maxlength = 1500
